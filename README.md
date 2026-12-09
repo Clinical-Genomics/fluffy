@@ -105,13 +105,19 @@ alternatively, fluffy is cloned and installed from github:
 	cd fluffy
 	pip install -e .
 	
-Next download the FluFFyPipe, wcx2cytosure, blastp, bowtie2, and Spiky singularity container:
+Next download the FluFFyPipe, wcx2cytosure, fastp, bowtie2, and Spiky singularity container:
 
-     singularity pull library://jeisfeldt/default/fluffy:sha256.dbef92cd5eab8558c2729f73a191d73a7576a24e9bb44dde7372c0cd405c4ef6 
      singularity pull --arch amd64 library://ravinale/wcx2cytosure/wcx2cytosure:latest
      singularity pull --arch amd64 library://jeisfeldt/spiky/spiky:latest
      singularity pull docker://quay.io/biocontainers/fastp:1.1.0--heae3180_0
      singularity pull docker://quay.io/biocontainers/bowtie2:2.5.5--ha27dd3b_0
+
+the fluffy container is stored on zenodo:
+
+     https://zenodo.org/records/24972309
+
+Download it from there, or build it from the singularity recipe (use the fake-root option if you lack root acess)
+
 
 copy the example config (found in example_config), and edit the variables.
 You will need to download/create the following files:
