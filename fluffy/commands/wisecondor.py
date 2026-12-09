@@ -6,7 +6,7 @@ from pathlib import Path
 def get_convert_cmd(singularity: str, out_prefix: str) -> str:
     """Get command for converting bam to called nipt"""
     cmd = (
-        f"{singularity} WisecondorX convert {out_prefix}.bam "
+        f"{singularity} WisecondorX convert --normdup {out_prefix}.wcx.bam "
         f"{out_prefix}.bam.wcx.npz"
     )
     return cmd

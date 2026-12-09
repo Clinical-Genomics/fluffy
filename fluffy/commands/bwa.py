@@ -90,13 +90,18 @@ def get_bwa_mem_command(
 
 
 def get_bamsormadup_command(
-    out_prefix: str, singularity: str, tmp_dir: str
+    out_prefix: str, reference: str, singularity: str, tmp_dir: str
 ) -> str:
     """Create a command for running bamorsamdup"""
     cmd = (
         f"{singularity} picard MarkDuplicates TMP_DIR={tmp_dir} I={out_prefix}.tmp.bam O={out_prefix}.bam "
         f"M={out_prefix}.md.txt CREATE_INDEX=true VALIDATION_STRINGENCY=LENIENT\n"
 	f"{singularity} samtools stats {out_prefix}.bam > {out_prefix}.stats.txt\n"
+        f"{singularity} samtools view -f 66 -F 1024 -bh -q 10 {out_prefix}.bam > {out_prefix}.wcx.bam\n"
+        f"{singularity} samtools index {out_prefix}.wcx.bam\n"
+        f"{singularity} samtools view -Ch {out_prefix}.bam -T {reference} > {out_prefix}.cram\n"
+        f"{singularity} samtools index {out_prefix}.cram\n"
+
         f"rm {out_prefix}.tmp.bam"
     )
     return cmd

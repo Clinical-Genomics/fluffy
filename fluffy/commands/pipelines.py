@@ -63,6 +63,7 @@ def align_and_convert_single_end(
         singularity=singularity,
         tmp_dir=config["align"]["tmpdir"],
         out_prefix=out_prefix,
+        reference=config["reference"],
     )
 
     samse = " \n ".join([samse_cmd, bamsormadup_cmd])
@@ -121,6 +122,7 @@ def align_and_convert_paired_end(
         singularity=singularity,
         tmp_dir=config["align"]["tmpdir"],
         out_prefix=out_prefix,
+        reference=config["reference"],
     )
 
     sampe = " \n ".join([sampe_cmd, bamsormadup_cmd])
@@ -155,6 +157,7 @@ def align_bwa_mem(config: dict, fastq: list, out: Path, sample_id: str, single_e
         singularity=singularity,
         tmp_dir=config["align"]["tmpdir"],
         out_prefix=out_prefix,
+        reference=config["reference"],
     )
 
     convert = get_convert_cmd(singularity=singularity, out_prefix=out_prefix)     
@@ -202,6 +205,7 @@ def align_bowtie2(config: dict, fastq: list, out: Path, sample_id: str, single_e
         singularity=singularity,
         tmp_dir=config["align"]["tmpdir"],
         out_prefix=out_prefix,
+        reference=config["reference"],
     )
 
     convert = get_convert_cmd(singularity=singularity, out_prefix=out_prefix)     

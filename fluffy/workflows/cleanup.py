@@ -13,7 +13,7 @@ def get_cleanup_cmd(out_dir: Path, sample_outdir: Path, sample_id: str) -> str:
 
     cleanup_cmd = (
         f"cp -r {sample_outdir} {sample_results_file}; "
-        f"rm -f {sample_results_file}/*.sai {sample_results_file}/*.bam; "
+        f"rm -f {sample_results_file}/*.sai {sample_results_file}/*.bam {sample_results_file}/*.cram; "
         f"zip -r {sample_results_file}.zip {sample_results_file}; "
         f"rm -rf {sample_results_file}"
     )
